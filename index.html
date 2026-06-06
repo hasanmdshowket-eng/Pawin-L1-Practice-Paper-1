@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PET-Style A2–C1 English Exam | Auto-Grading</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    font-size: 10pt;
+    background: #ffffff;
+    color: #111;
+    margin: 0;
+    padding: 0;
+    line-height: 1.35;
+  }
+
+  .page {
+    width: 92%;
+    margin: 20px auto;
+    border: 2px solid #b00020;
+    padding: 22px;
+    background: #fff;
+    box-shadow: 0 0 18px rgba(176,0,32,0.15);
+  }
+
+  .cover {
+    background: linear-gradient(135deg, #b00020 0%, #d21f3c 45%, #ffffff 100%);
+    color: #fff;
+    padding: 28px;
+    text-align: center;
+    border: 3px solid #b00020;
+    margin-bottom: 18px;
+  }
+
+  .cover h1 {
+    margin: 0;
+    font-size: 25pt;
+    letter-spacing: 1px;
+  }
+
+  .cover h2 {
+    font-size: 13pt;
+    margin: 8px 0 0 0;
+    font-weight: normal;
+  }
+
+  h1 {
+    color: #b00020;
+    border-bottom: 2px solid #b00020;
+    padding-bottom: 4px;
+    margin-top: 24px;
+    font-size: 17pt;
+  }
+
+  h2 {
+    color: #b00020;
+    font-size: 13pt;
+    margin-top: 18px;
+  }
+
+  h3 {
+    color: #8b0018;
+    font-size: 11pt;
+    margin-top: 12px;
+  }
+
+  .candidate-box {
+    border: 2px solid #b00020;
+    padding: 12px;
+    background: #fff7f7;
+    margin: 15px 0;
+  }
+
+  label {
+    font-weight: bold;
+    color: #8b0018;
+  }
+
+  input[type="text"] {
+    font-family: "Times New Roman", serif;
+    font-size: 10pt;
+    padding: 5px;
+    border: 1px solid #b00020;
+    margin: 4px 10px 4px 0;
+    width: 230px;
+  }
+
+  textarea {
+    width: 98%;
+    min-height: 100px;
+    font-family: "Times New Roman", serif;
+    font-size: 10pt;
+    border: 1px solid #b00020;
+    padding: 8px;
+    margin-top: 6px;
+  }
+
+  .timer {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #b00020;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14pt;
+    padding: 10px;
+    font-weight: bold;
+    border-bottom: 3px solid #8b0018;
+  }
+
+  .instructions {
+    background: #fff2f2;
+    border-left: 6px solid #b00020;
+    padding: 10px 12px;
+    margin: 12px 0;
+  }
+
+  .section {
+    border: 1px solid #d9b1b1;
+    padding: 14px;
+    margin: 18px 0;
+    background: #ffffff;
+  }
+
+  .section-title {
+    background: #b00020;
+    color: #fff;
+    padding: 8px 10px;
+    font-weight: bold;
+    margin: -14px -14px 14px -14px;
+    font-size: 12pt;
+  }
+
+  .question {
+    border-bottom: 1px solid #f0caca;
+    padding: 9px 0;
+  }
+
+  .question:nth-child(even) {
+    background: #fffafa;
+  }
+
+  .q-number {
+    color: #b00020;
+    font-weight: bold;
+  }
+
+  .options label {
+    display: block;
+    color: #111;
+    font-weight: normal;
+    margin-left: 16px;
+    padding: 2px 0;
+  }
+
+  .passage {
+    background: #fff7f7;
+    border: 1px solid #d48a8a;
+    padding: 12px;
+    margin: 10px 0;
+  }
+
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 11pt;
+    font-weight: bold;
+    background: #b00020;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    margin: 8px 6px 8px 0;
+  }
+
+  button:hover {
+    background: #8b0018;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+  }
+
+  th {
+    background: #b00020;
+    color: white;
+    padding: 6px;
+    border: 1px solid #b00020;
+    text-align: left;
+  }
+
+  td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #fff7f7;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .correct {
+    color: #007000;
+    font-weight: bold;
+  }
+
+  .wrong {
+    color: #b00020;
+    font-weight: bold;
+  }
+
+  .footer-note {
+    background: #fff2f2;
+    border: 1px solid #b00020;
+    padding: 10px;
+    margin-top: 20px;
+  }
+
+  @media print {
+    .timer, button {
+      display: none;
+    }
+    .page {
+      box-shadow: none;
+      border: none;
+      width: 96%;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="timer">
+  Time Remaining: <span id="timer">50:00</span>
+</div>
+
+<div class="page">
+
+<div class="cover">
+  <h1>PET-STYLE ENGLISH EXAM PAPER</h1>
+  <h2>CEFR A2–C1 Progressive Assessment</h2>
+  <h2>60 Objective MCQs + Writing Section | Time: 50 Minutes</h2>
+  <h2>Red–White Academic Auto-Grading Interface</h2>
+</div>
+
+<div class="candidate-box">
+  <label>Student Name:</label>
+  <input type="text" id="studentName" placeholder="Enter full name">
+  <label>Student ID:</label>
+  <input type="text" id="studentId" placeholder="Enter ID number">
+</div>
+
+<div class="instructions">
+  <strong>Instructions for Candidates</strong>
+  <ul>
+    <li>Answer all 60 multiple-choice questions.</li>
+    <li>There are seven sections: short messages, grammar, use of English, error identification, passage reading, cloze test, and writing.</li>
+    <li>The 60 objective questions are automatically graded. The writing section is assessed by the teacher using the rubric provided.</li>
+    <li>Choose only one answer for each MCQ.</li>
+    <li>When finished, click <strong>Submit Exam</strong> to view the automated section-wise and item-wise report.</li>
+  </ul>
+</div>
+
+<div id="exam"></div>
+
+<h1>SECTION 7 — WRITING</h1>
+<div class="section">
+  <div class="section-title">Writing Task 1: Email — 50 words</div>
+  <p>You received this message from your English friend, Alex:</p>
+  <div class="passage">
+    I have a free weekend and I want to try something new. What do you usually do in your free time, and what activity do you recommend?
+  </div>
+  <p>Write an email of about <strong>50 words</strong>. Include:</p>
+  <ul>
+    <li>what you usually do;</li>
+    <li>one activity you recommend;</li>
+    <li>one question for Alex.</li>
+  </ul>
+  <textarea id="writing1" placeholder="Write your 50-word email here..."></textarea>
+</div>
+
+<div class="section">
+  <div class="section-title">Writing Task 2: Argumentative Essay — 150 words</div>
+  <p>Write an essay of about <strong>150 words</strong> on the topic:</p>
+  <div class="passage">
+    Some people believe that students should have more free time, while others think they should spend more time studying. Discuss both views and give your opinion.
+  </div>
+  <textarea id="writing2" placeholder="Write your 150-word argumentative essay here..."></textarea>
+</div>
+
+<div class="section">
+  <div class="section-title">Writing Assessment Rubric</div>
+  <table>
+    <tr>
+      <th>Criterion</th>
+      <th>Task 1 Email</th>
+      <th>Task 2 Essay</th>
+    </tr>
+    <tr>
+      <td>Content</td>
+      <td>Answers all three bullet points clearly.</td>
+      <td>Discusses both views and gives a clear opinion.</td>
+    </tr>
+    <tr>
+      <td>Communicative Achievement</td>
+      <td>Friendly tone; suitable email format.</td>
+      <td>Academic tone; clear argumentative purpose.</td>
+    </tr>
+    <tr>
+      <td>Organisation</td>
+      <td>Logical order; short but complete.</td>
+      <td>Introduction, body, conclusion; cohesive devices.</td>
+    </tr>
+    <tr>
+      <td>Language</td>
+      <td>Accurate basic grammar and vocabulary.</td>
+      <td>Range of vocabulary, grammar, linking phrases, and sentence structures.</td>
+    </tr>
+  </table>
+</div>
+
+<button onclick="gradeExam()">Submit Exam</button>
+<button onclick="window.print()">Print / Save as PDF</button>
+
+<div id="report" class="hidden"></div>
+
+<h1>Teacher Answer Key</h1>
+<div id="answerKey"></div>
+
+<div class="footer-note">
+  <strong>Note:</strong> This is an original PET-style A2–C1 practice exam. It is not an official Cambridge English examination paper.
+</div>
+
+</div>
+
+<script>
+const sections = [
+  {
+    title: "SECTION 1 — Short Messages in MCQ Format",
+    description: "Read each short message and choose the best answer.",
+    questions: [
+      ["The school library will close at 3 p.m. today because of staff training. Please return books tomorrow.", "What does the notice mean?", ["Students must return books today.", "The library is not open after 3 p.m. today.", "Staff training starts tomorrow.", "Students cannot borrow books this week."], "B"],
+      ["Hi Mia, I left your science notes with Mr Brown because you weren’t in class. Collect them before lunch. — Tom", "What should Mia do?", ["Meet Tom before lunch.", "Give Mr Brown her notes.", "Collect her notes from Mr Brown.", "Take science notes to class."], "C"],
+      ["Gym members: Classes are cancelled on Friday, but the fitness room remains open as usual.", "What is true?", ["The gym is completely closed on Friday.", "Only classes are unavailable on Friday.", "The fitness room closes early.", "Members cannot use the gym on Friday."], "B"],
+      ["Please do not leave bicycles near the main entrance. Use the racks behind the cafeteria.", "Where should students put bicycles?", ["Near the entrance.", "Inside the cafeteria.", "Behind the cafeteria.", "In the classroom area."], "C"],
+      ["Drama Club: Final rehearsal starts at 4:30. Anyone arriving late may not perform tomorrow.", "What is the warning?", ["Late students might lose their role.", "The performance begins at 4:30.", "Tomorrow’s show is cancelled.", "Only new members should attend."], "A"],
+      ["Online payment failed. Please try again or visit the office before 5 p.m. to keep your booking.", "What must the reader do?", ["Ignore the message.", "Pay again online or at the office.", "Cancel the booking.", "Visit the office tomorrow."], "B"],
+      ["The art room is available for independent work, provided students clean all materials before leaving.", "Students may use the art room if they...", ["bring their own teacher.", "finish work before lunch.", "clean up afterwards.", "avoid using materials."], "C"],
+      ["Reminder: Debate team applications close tonight. Late forms will not be considered.", "What does the notice say?", ["Students can apply after tonight.", "Forms must be sent tonight.", "The debate team meets tonight.", "Late forms may be accepted."], "B"]
+    ]
+  },
+  {
+    title: "SECTION 2 — Use of Grammar in MCQ Format",
+    description: "Choose the grammatically correct option.",
+    questions: [
+      ["My brother usually ___ football after school.", "", ["play", "plays", "is play", "playing"], "B"],
+      ["She decided ___ photography as a new hobby.", "", ["try", "trying", "to try", "tried"], "C"],
+      ["I avoid ___ my phone late at night.", "", ["check", "to check", "checking", "checked"], "C"],
+      ["Do you mind ___ the window?", "", ["open", "opening", "to open", "opened"], "B"],
+      ["He rarely ___ before midnight.", "", ["relax", "relaxes", "relaxing", "is relax"], "B"],
+      ["We use the gym ___ healthy.", "", ["stay", "staying", "to stay", "stayed"], "C"],
+      ["You should ___ your answer before submitting it.", "", ["check", "to check", "checking", "checked"], "A"],
+      ["It is difficult ___ when there is too much noise.", "", ["focus", "focusing", "to focus", "focused"], "C"],
+      ["She suggested ___ for a walk after class.", "", ["go", "going", "to go", "went"], "B"],
+      ["My parents let me ___ my weekend activities.", "", ["choose", "to choose", "choosing", "chosen"], "A"],
+      ["He stopped ___ because he was tired.", "", ["run", "running", "to running", "ran"], "B"],
+      ["He stopped ___ some water during the race.", "", ["drink", "drinking", "to drink", "drank"], "C"]
+    ]
+  },
+  {
+    title: "SECTION 3 — Use of English in MCQ Format",
+    description: "Choose the option that best completes each sentence.",
+    questions: [
+      ["A balanced lifestyle can help students ___ stress.", "", ["reduce", "destroy", "refuse", "delay"], "A"],
+      ["Many teenagers find it hard to ___ from social media.", "", ["disconnect", "disappear", "disagree", "discover"], "A"],
+      ["Unstructured free time allows the brain to ___.", "", ["recharge", "repeat", "remain", "remove"], "A"],
+      ["The phrase “work-life balance” refers to managing study or work and ___.", "", ["leisure", "pressure", "obligation", "deadline"], "A"],
+      ["If you want to sound polite, you can say: “I’d ___ trying yoga.”", "", ["recommend", "refuse", "avoid", "deny"], "A"],
+      ["Students who sleep well are more likely to ___ effectively.", "", ["concentrate", "complain", "confuse", "continue"], "A"],
+      ["The word “sedentary” is closest in meaning to ___.", "", ["inactive", "creative", "energetic", "curious"], "A"],
+      ["A hobby can give people a sense of ___.", "", ["achievement", "announcement", "argument", "absence"], "A"],
+      ["The expression “to unwind” means to ___.", "", ["relax", "compete", "prepare", "revise"], "A"],
+      ["The best synonym for “pursue a hobby” is ___.", "", ["continue or follow an interest", "forget an interest", "criticise an activity", "avoid a skill"], "A"]
+    ]
+  },
+  {
+    title: "SECTION 4 — Error Identification in MCQ Format",
+    description: "Choose the part of the sentence that contains an error.",
+    questions: [
+      ["She enjoy reading novels after school.", "", ["She", "enjoy", "reading", "after school"], "B"],
+      ["Does he plays tennis every weekend?", "", ["Does", "he", "plays", "every weekend"], "C"],
+      ["I decided joining the photography club.", "", ["I", "decided", "joining", "club"], "C"],
+      ["We are interested to learning new skills.", "", ["are", "interested", "to learning", "skills"], "C"],
+      ["He can to speak English confidently.", "", ["He", "can", "to speak", "confidently"], "C"],
+      ["They avoid to waste time online.", "", ["They", "avoid", "to waste", "online"], "C"],
+      ["It is worth to try a relaxing hobby.", "", ["It", "worth", "to try", "hobby"], "C"],
+      ["She rarely is late for class.", "", ["She", "rarely is", "late", "class"], "B"],
+      ["I look forward to meet you tomorrow.", "", ["look forward", "to meet", "you", "tomorrow"], "B"],
+      ["He stopped to smoke last year, so he is healthier now.", "", ["stopped", "to smoke", "last year", "healthier"], "B"]
+    ]
+  },
+  {
+    title: "SECTION 5 — Passage Reading: IELTS-Style MCQ Format",
+    description: "Read the passage and answer the questions.",
+    passage: "In recent years, the idea of free time has changed dramatically. For many students, leisure no longer means doing nothing; instead, it is often filled with extra classes, competitive hobbies, online tasks, and social expectations. Some psychologists argue that unstructured time is not laziness but a necessary condition for creativity and emotional recovery. When young people are allowed to become bored, they may begin to reflect, imagine, and make independent choices. However, others believe that carefully planned activities teach discipline and prevent students from wasting time. The challenge is not simply to add more leisure or more study, but to help students choose activities that genuinely support their development.",
+    questions: [
+      ["What is the main idea of the passage?", "", ["Students should avoid all hobbies.", "Free time has become more complex and should be balanced carefully.", "Extra classes are always harmful.", "Boredom prevents creativity."], "B"],
+      ["According to the passage, leisure is often filled with...", "", ["only sleep", "extra classes and online tasks", "family meals only", "no responsibilities"], "B"],
+      ["What do some psychologists believe about unstructured time?", "", ["It is a sign of laziness.", "It is necessary for creativity and recovery.", "It should be replaced by homework.", "It only benefits adults."], "B"],
+      ["The word “dramatically” is closest in meaning to...", "", ["slightly", "suddenly and greatly", "quietly", "carelessly"], "B"],
+      ["What may happen when young people become bored?", "", ["They may reflect and imagine.", "They always waste time.", "They stop learning.", "They avoid independence."], "A"],
+      ["What is the opposing view mentioned in the passage?", "", ["Planned activities teach discipline.", "Free time should be banned.", "Creativity is impossible.", "Online tasks are always useful."], "A"],
+      ["The writer’s attitude is best described as...", "", ["balanced", "angry", "uninterested", "completely negative"], "A"],
+      ["What does “genuinely support their development” mean?", "", ["look impressive to others", "truly help them grow", "make them busy every minute", "stop them from resting"], "B"],
+      ["Which statement would the writer probably agree with?", "", ["All leisure is useless.", "All study is harmful.", "Students need thoughtful balance.", "Students should never feel bored."], "C"],
+      ["The passage is mainly written to...", "", ["advertise a school club", "discuss different views on free time", "tell a personal story", "give instructions for an exam"], "B"]
+    ]
+  },
+  {
+    title: "SECTION 6 — Cloze Test in MCQ Format",
+    description: "Read the text and choose the best word for each gap.",
+    passage: "Free time is important because it allows students to rest and develop interests beyond school. However, many learners feel pressure to make every hour productive. Some students avoid (51) ___ because they think it is a waste of time, while others decide (52) ___ new skills every weekend. A healthy routine usually includes activities that help people (53) ___, such as reading, walking, or playing music. Experts often suggest (54) ___ screens before bed because sleep affects concentration. Students who manage (55) ___ their time well often feel more confident. Still, it is useful to remember that leisure does not always need (56) ___ impressive. Sometimes doing simple things can be enough. For example, talking with friends, cooking, or drawing may help a teenager (57) ___ stress. The key is choosing activities that are enjoyable and meaningful. When free time becomes another competition, it may stop (58) ___ relaxing. Therefore, schools and families should encourage students (59) ___ balance rather than perfection. In the long term, learning how to rest may be as important as learning how (60) ___ hard.",
+    questions: [
+      ["51.", "", ["relax", "relaxing", "to relax", "relaxed"], "B"],
+      ["52.", "", ["learn", "learning", "to learn", "learned"], "C"],
+      ["53.", "", ["unwind", "argue", "refuse", "delay"], "A"],
+      ["54.", "", ["avoid", "avoiding", "to avoid", "avoided"], "B"],
+      ["55.", "", ["organise", "organising", "to organise", "organised"], "C"],
+      ["56.", "", ["be", "being", "to be", "been"], "C"],
+      ["57.", "", ["reduce", "refuse", "repeat", "remove from"], "A"],
+      ["58.", "", ["feel", "feeling", "to feel", "felt"], "B"],
+      ["59.", "", ["seek", "seeking", "to seek", "sought"], "C"],
+      ["60.", "", ["work", "working", "to work", "worked"], "C"]
+    ]
+  }
+];
+
+let questionCounter = 0;
+const answerMap = {};
+const sectionRanges = [];
+
+function renderExam() {
+  const exam = document.getElementById("exam");
+  sections.forEach((section, sIndex) => {
+    const start = questionCounter + 1;
+    let html = `<div class="section"><div class="section-title">${section.title}</div>`;
+    html += `<p><strong>${section.description}</strong></p>`;
+    if (section.passage) {
+      html += `<div class="passage">${section.passage}</div>`;
+    }
+
+    section.questions.forEach((q) => {
+      questionCounter++;
+      const qId = "q" + questionCounter;
+      answerMap[qId] = q[3];
+
+      html += `<div class="question">`;
+      html += `<p><span class="q-number">${questionCounter}.</span> ${q[0]}</p>`;
+      if (q[1]) html += `<p><em>${q[1]}</em></p>`;
+      html += `<div class="options">`;
+
+      ["A", "B", "C", "D"].forEach((letter, i) => {
+        html += `<label><input type="radio" name="${qId}" value="${letter}"> ${letter}) ${q[2][i]}</label>`;
+      });
+
+      html += `</div></div>`;
+    });
+
+    const end = questionCounter;
+    sectionRanges.push({title: section.title, start, end});
+    html += `</div>`;
+    exam.innerHTML += html;
+  });
+
+  renderAnswerKey();
+}
+
+function renderAnswerKey() {
+  let html = "<table><tr><th>Question</th><th>Answer</th></tr>";
+  for (let i = 1; i <= 60; i++) {
+    html += `<tr><td>${i}</td><td>${answerMap["q" + i]}</td></tr>`;
+  }
+  html += "</table>";
+  document.getElementById("answerKey").innerHTML = html;
+}
+
+function gradeExam() {
+  let total = 0;
+  let itemRows = "";
+  let sectionRows = "";
+
+  sectionRanges.forEach(sec => {
+    let sectionScore = 0;
+    for (let i = sec.start; i <= sec.end; i++) {
+      const qId = "q" + i;
+      const selected = document.querySelector(`input[name="${qId}"]:checked`);
+      const studentAns = selected ? selected.value : "Blank";
+      const correctAns = answerMap[qId];
+      const isCorrect = studentAns === correctAns;
+      if (isCorrect) {
+        total++;
+        sectionScore++;
+      }
+      itemRows += `<tr>
+        <td>${i}</td>
+        <td>${sec.title}</td>
+        <td>${studentAns}</td>
+        <td>${correctAns}</td>
+        <td class="${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? 'Correct' : 'Incorrect'}</td>
+      </tr>`;
+    }
+    sectionRows += `<tr>
+      <td>${sec.title}</td>
+      <td>${sectionScore}</td>
+      <td>${sec.end - sec.start + 1}</td>
+      <td>${Math.round((sectionScore / (sec.end - sec.start + 1)) * 100)}%</td>
+    </tr>`;
+  });
+
+  const percentage = Math.round((total / 60) * 100);
+  let band = "";
+  if (percentage >= 90) band = "C1 Excellent";
+  else if (percentage >= 80) band = "B2 Strong";
+  else if (percentage >= 65) band = "B1 Good";
+  else if (percentage >= 50) band = "A2 Developing";
+  else band = "Below A2 / Needs Support";
+
+  const name = document.getElementById("studentName").value || "Not entered";
+  const id = document.getElementById("studentId").value || "Not entered";
+  const w1Words = countWords(document.getElementById("writing1").value);
+  const w2Words = countWords(document.getElementById("writing2").value);
+
+  let report = `
+    <h1>Automated Grading Report</h1>
+    <table>
+      <tr><th>Student Name</th><td>${name}</td></tr>
+      <tr><th>Student ID</th><td>${id}</td></tr>
+      <tr><th>Total Objective Score</th><td>${total} / 60</td></tr>
+      <tr><th>Percentage</th><td>${percentage}%</td></tr>
+      <tr><th>Estimated CEFR Performance Band</th><td>${band}</td></tr>
+      <tr><th>Email Word Count</th><td>${w1Words} words</td></tr>
+      <tr><th>Essay Word Count</th><td>${w2Words} words</td></tr>
+    </table>
+
+    <h2>Section-wise Report</h2>
+    <table>
+      <tr><th>Section</th><th>Score</th><th>Total</th><th>Percentage</th></tr>
+      ${sectionRows}
+    </table>
+
+    <h2>Item-wise Report</h2>
+    <table>
+      <tr><th>Question</th><th>Section</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr>
+      ${itemRows}
+    </table>
+
+    <h2>Writing Section Reminder</h2>
+    <p>The writing section is not automatically graded by this script. The teacher should use the rubric above for Content, Communicative Achievement, Organisation, and Language.</p>
+  `;
+
+  document.getElementById("report").innerHTML = report;
+  document.getElementById("report").classList.remove("hidden");
+  document.getElementById("report").scrollIntoView({behavior: "smooth"});
+}
+
+function countWords(text) {
+  return text.trim() ? text.trim().split(/\s+/).length : 0;
+}
+
+let timeLeft = 50 * 60;
+function startTimer() {
+  const timerDisplay = document.getElementById("timer");
+  const interval = setInterval(() => {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerDisplay.textContent =
+      String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+
+    if (timeLeft <= 0) {
+      clearInterval(interval);
+      alert("Time is up. The exam will now be submitted.");
+      gradeExam();
+    }
+
+    timeLeft--;
+  }, 1000);
+}
+
+renderExam();
+startTimer();
+</script>
+
+</body>
+</html>
